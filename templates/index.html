@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>p5.js Particle Simulation</title>
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.js"></script>
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    </head>
+    <body>
+        <div class="main-container">
+            <div class="left-section">
+                <header>
+                    <h1>Particle Simulation</h1>
+                </header>
+                <div id="canvas-container"></div>
+            </div>
+            
+            <div class="right-section">
+                <div id="information-panel">
+                    <h2>Simulation Info</h2>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span class="info-label">Total Particles:</span>
+                            <span id="totalParticles" class="info-value">0</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Particle Types:</span>
+                            <div id="particleTypes" class="particle-types-list">
+                                <div class="particle-type">
+                                    <span class="type-color red-particle"></span>
+                                    <span>Particle 1: Red</span>
+                                    <span id="redCount" class="type-count">0</span>
+                                </div>
+                                <div class="particle-type">
+                                    <span class="type-color green-particle"></span>
+                                    <span>Particle 2: Green</span>
+                                    <span id="greenCount" class="type-count">0</span>
+                                </div>
+                                <div class="particle-type">
+                                    <span class="type-color blue-particle"></span>
+                                    <span>Particle 3: Blue</span>
+                                    <span id="blueCount" class="type-count">0</span>
+                                </div>
+                                <div class="particle-type">
+                                    <span class="type-color yellow-particle"></span>
+                                    <span>Particle 4: Yellow</span>
+                                    <span id="yellowCount" class="type-count">0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="controls">
+                    <h2>Controls</h2>
+                    
+                    <div id="population-controls">
+                        <label for="initialPopulation">
+                            Initial Population: 
+                            <input type="number" id="populationInput" min="1" max="500" value="50">
+                        </label><br>
+                        <input type="range" id="initialPopulation" min="1" max="500" value="50">
+                    </div>
+                    
+                    <div id="attraction-matrix-controls">
+                        <h3>Attraction Matrix</h3>
+                        <p>Positive = attraction, Negative = repulsion, 0 = no interaction</p>
+                        <div id="matrix-grid"></div>
+                        <button id="randomizeBtn">Randomize Matrix</button>
+                    </div>
+                    
+                    <div id="simulation-controls">
+                        <button id="startBtn">Start</button>
+                        <button id="pauseBtn" disabled>Pause</button>
+                        <button id="resetBtn">Reset</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script src="{{ url_for('static', filename='js/sketch.js') }}"></script>
+    </body>
+</html>
